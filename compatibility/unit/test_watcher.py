@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from compatibility import npm, watcher
-from compatibility.contracts import npm_bundle_digest
+from compatibility.contracts import default_documentdb_version, npm_bundle_digest
 from compatibility.watcher_state import GitHub, GitLedger, RequestError
 
 pytestmark = pytest.mark.unit
@@ -89,6 +89,14 @@ class MemoryLedger(GitLedger):
     def save(self):
         self.validate()
         self.api.persisted = deepcopy(self.state)
+
+
+@pytest.fixture
+def registry(registry):
+    """Keep ledger and dispatch counts scoped to a single reviewed database release."""
+    release = default_documentdb_version(registry)
+    registry["documentdb"] = {release: registry["documentdb"][release]}
+    return registry
 
 
 @pytest.fixture

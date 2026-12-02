@@ -111,14 +111,16 @@ def test_real_profile_evidence_drives_svg_json_and_accessible_details(
     assert row["passed"] == row["expected"] == len(published_record["expected_tests"])
     text = "".join(ElementTree.fromstring((data / "site/status.svg").read_text()).itertext())
     assert readme.utc(published_record["finished_at"]) in text
+    assert "v0.117-0" in text and "v1.2-0" in text
     assert "FORK PREVIEW" not in text
     assert "Scoped scenario evidence" not in text
     badge = ElementTree.fromstring((data / "site/badges/pymongo.svg").read_text())
-    assert badge.find("{http://www.w3.org/2000/svg}title").text == "pymongo: Working"
+    assert badge.find("{http://www.w3.org/2000/svg}title").text == "pymongo: Not tested"
     assert readme.utc(published_record["finished_at"]) in "".join(badge.itertext())
     details = (data / "site/README.md").read_text()
     assert published_record["run_url"] in details and "Working" in details
     assert "## pymongo\n" in details
+    assert " / v0.117-0 |" in details and " / v1.2-0 |" in details
     assert published_record["profile"] in details
     assert "Fork preview" not in details
     assert "Results apply only" not in details
@@ -270,6 +272,8 @@ def test_republication_can_recover_missing_artifacts_without_rewriting_run_ident
 def test_refresh_ages_evidence_without_inventing_a_new_execution(
     tmp_path, registry, published_record, attempt
 ):
+    version = published_record["documentdb"]["version"]
+    registry["documentdb"] = {version: registry["documentdb"][version]}
     append_result(tmp_path / "results", published_record)
     readme.save_attempt(tmp_path, attempt, REPOSITORY)
     original = (tmp_path / f"results/{published_record['id']}.json").read_bytes()

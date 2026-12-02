@@ -429,7 +429,7 @@ def markdown(view: dict[str, Any]) -> str:
         ]
         for row in rows:
             fields = [
-                f"{row['upstream_version']} / {row['documentdb_version']}",
+                f"{row['upstream_version']} / {row['documentdb_release_tag']}",
                 row["profile"],
                 row["state"],
                 f"{row['passed']}/{row['expected']}",
@@ -539,7 +539,7 @@ def svg(view: dict[str, Any]) -> str:
         text(24, top + 25, row["integration"], 18)
         text(24, top + 49, row["profile"], 11, "#475467")
         text(255, top + 25, row["upstream_version"])
-        text(350, top + 25, row["documentdb_version"])
+        text(350, top + 25, row["documentdb_release_tag"])
         text(470, top + 25, row["state"], 17, COLORS[row["state"]])
         text(470, top + 49, "Conclusive:", 10, "#475467")
         text(470, top + 66, utc(row["conclusive_at"]), 10, "#475467")
@@ -587,7 +587,7 @@ def badge_svg(view: dict[str, Any], integration: str) -> str:
     )
     ElementTree.SubElement(root, "title", {"id": "title"}).text = f"{integration}: {state}"
     details = [
-        f"Client {row['upstream_version']}, DocumentDB {row['documentdb_version']}, "
+        f"Client {row['upstream_version']}, DocumentDB {row['documentdb_release_tag']}, "
         f"profile {row['profile']}: {row['state']}. "
         f"Latest attempt: {row['latest_attempt_state']} at {utc(row['last_attempt'])}."
         for row in rows

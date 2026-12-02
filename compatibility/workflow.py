@@ -15,7 +15,12 @@ from typing import Any
 import yaml
 from packaging.version import Version
 
-from compatibility.contracts import default_documentdb_version, read_registry, version_allowed
+from compatibility.contracts import (
+    default_documentdb_version,
+    documentdb_release_tag,
+    read_registry,
+    version_allowed,
+)
 from compatibility.publish import render
 from compatibility.readme import markdown_cell
 from compatibility.results import (
@@ -209,7 +214,7 @@ def collect_report(
     for row in rows:
         cells = [
             row["integration"],
-            row["documentdb_version"],
+            row["documentdb_release_tag"],
             row["upstream_version"],
             row["profile"],
             row["trigger"] or "None",
@@ -284,6 +289,8 @@ def main() -> int:
                 prepared = validate_dispatch(registry, runs, args.detection_id, args.dispatch_id)
                 runs[0].update(detection_id=args.detection_id, **prepared)
         if args.command == "matrix":
+            for run in runs:
+                run["documentdb_release_tag"] = documentdb_release_tag(run["documentdb_version"])
             print(json.dumps({"include": runs}, separators=(",", ":")))
             return 0
         npm_release = (

@@ -105,6 +105,12 @@ def default_documentdb_version(registry: dict[str, Any]) -> str:
     return str(max(registry["documentdb"], key=Version))
 
 
+def documentdb_release_tag(version: str) -> str:
+    """Convert a validated DocumentDB version key to its public OSS release tag."""
+    major, minor, patch = version.split(".")
+    return f"v{major}.{minor}-{patch}"
+
+
 def timestamp(value: str) -> datetime:
     """Parse an explicitly zoned timestamp into UTC."""
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))

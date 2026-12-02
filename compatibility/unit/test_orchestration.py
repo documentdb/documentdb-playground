@@ -147,11 +147,13 @@ def test_changed_releases_are_added_or_re_pinned_entries(tmp_path, registry, sel
         )
 
 
-def test_matrix_cli_serializes_the_selected_runs(monkeypatch, capsys, selection, runs):
-    assert (
-        run_cli(monkeypatch, "matrix", "--documentdb-version", selection["documentdb_version"]) == 0
-    )
-    assert json.loads(capsys.readouterr().out) == {"include": runs}
+@pytest.mark.parametrize(("release", "tag"), [("0.117.0", "v0.117-0"), ("1.2.0", "v1.2-0")])
+def test_matrix_cli_serializes_the_selected_runs(monkeypatch, capsys, registry, release, tag):
+    runs = workflow.select_runs(registry, "all", None, release)
+    assert run_cli(monkeypatch, "matrix", "--documentdb-version", release) == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "include": [{**run, "documentdb_release_tag": tag} for run in runs]
+    }
 
 
 @pytest.mark.parametrize(
@@ -183,7 +185,12 @@ def test_upstream_matrix_uses_only_ledger_authorized_artifacts(
     arguments = [f"--{key.replace('_', '-')}={value}" for key, value in selection.items()]
     assert run_cli(monkeypatch, "matrix", *arguments, *PROVENANCE) == (0 if authorized else 2)
     captured = capsys.readouterr()
-    plan = {**selection, "trigger": "upstream_release", "detection_id": "a" * 64}
+    plan = {
+        **selection,
+        "trigger": "upstream_release",
+        "detection_id": "a" * 64,
+        "documentdb_release_tag": "v0.117-0",
+    }
     if authorized:
         assert json.loads(captured.out)["include"] == [{**plan, "artifact_sha256s": ["c" * 64]}]
     else:
@@ -210,6 +217,8 @@ def test_combined_passes_preserve_envelopes_and_share_dashboard_data(
         assert row["passed"] == row["expected"] == len(records[integration]["expected_tests"])
     assert summary.read_text() == "Earlier step\n" + (output / "summary.md").read_text()
     assert "All selected profiles passed." in summary.read_text()
+    assert "| v0.117-0 |" in summary.read_text()
+    assert "DocumentDB v0.117-0" in (output / "site/index.html").read_text()
     with pytest.raises(ValueError, match="overwrite"):
         workflow.collect_report(incoming, output, registry, runs)
     assert read_report(output)[0] == report

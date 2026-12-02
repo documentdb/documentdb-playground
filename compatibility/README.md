@@ -19,8 +19,10 @@ and scenario suites. These definitions identify the package, runtime, and databa
 combination for a run, not the newest upstream releases. Database and client base
 images are pinned by digest.
 
-Runs target the newest reviewed DocumentDB release by default.
-`--documentdb-version` selects another release listed in the registry.
+Runs target the newest reviewed DocumentDB release by default. Workflow job
+names and dashboards show the public OSS release tag (for example, `v1.2-0`).
+To select that release with `--documentdb-version` or the workflow input, use
+its numeric registry key (`1.2.0`).
 
 Version overrides must match the integration's registry policy and have eligible
 artifacts for its runtime. PyMongo versions use three numeric components, such as
