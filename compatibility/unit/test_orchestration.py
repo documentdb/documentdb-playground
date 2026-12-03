@@ -151,9 +151,19 @@ def test_changed_releases_are_added_or_re_pinned_entries(tmp_path, registry, sel
 def test_matrix_cli_serializes_the_selected_runs(monkeypatch, capsys, registry, release, tag):
     runs = workflow.select_runs(registry, "all", None, release)
     assert run_cli(monkeypatch, "matrix", "--documentdb-version", release) == 0
+    labels = {"mongoose": "mongoose", "nodejs": "mongodb-node", "pymongo": "pymongo"}
     assert json.loads(capsys.readouterr().out) == {
-        "include": [{**run, "documentdb_release_tag": tag} for run in runs]
+        "include": [
+            {**run, "documentdb_release_tag": tag, "integration_label": labels[run["integration"]]}
+            for run in runs
+        ]
     }
+
+
+@pytest.mark.parametrize("name", ["mongodb-node", "nodejs"])
+def test_node_driver_selector_keeps_the_existing_result_identity(registry, name):
+    runs = workflow.select_runs(registry, name, None, None)
+    assert [run["integration"] for run in runs] == ["nodejs"]
 
 
 @pytest.mark.parametrize(
@@ -189,6 +199,7 @@ def test_upstream_matrix_uses_only_ledger_authorized_artifacts(
         **selection,
         "trigger": "upstream_release",
         "detection_id": "a" * 64,
+        "integration_label": "pymongo",
         "documentdb_release_tag": "v0.117-0",
     }
     if authorized:
@@ -218,7 +229,11 @@ def test_combined_passes_preserve_envelopes_and_share_dashboard_data(
     assert summary.read_text() == "Earlier step\n" + (output / "summary.md").read_text()
     assert "All selected profiles passed." in summary.read_text()
     assert "| v0.117-0 |" in summary.read_text()
-    assert "DocumentDB v0.117-0" in (output / "site/index.html").read_text()
+    assert "| mongodb-node |" in summary.read_text()
+    page = (output / "site/index.html").read_text()
+    assert "DocumentDB v0.117-0" in page
+    assert ">mongodb-node</a>" in page
+    assert "integration=mongodb-node" in rows["nodejs"]["issue_url"]
     with pytest.raises(ValueError, match="overwrite"):
         workflow.collect_report(incoming, output, registry, runs)
     assert read_report(output)[0] == report

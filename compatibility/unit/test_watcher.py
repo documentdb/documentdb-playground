@@ -324,6 +324,8 @@ def test_npm_dispatch_transfers_only_the_recorded_bundle(
 ):
     identifier, entry = detect(npm_ledger, registry, context)
     assert watcher.dispatch(npm_ledger, registry, context)
+    assert entry["integration"] == "nodejs"
+    assert npm_ledger.api.dispatches[0]["inputs"]["integration"] == "mongodb-node"
     serve(monkeypatch, npm_ledger, context)
     run = {key: entry[key] for key in PROFILE}
     nonce = entry["attempts"][-1]["id"]

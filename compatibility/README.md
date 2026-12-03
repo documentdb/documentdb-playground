@@ -115,8 +115,8 @@ python -m compatibility.runner --integration pymongo \
   --output compatibility/.test-results/pymongo-001/result.json
 python -m compatibility.runner --integration pymongo --version 4.9.0 \
   --output compatibility/.test-results/pymongo-4.9.0/result.json
-python -m compatibility.runner --integration nodejs \
-  --output compatibility/.test-results/nodejs-001/result.json
+python -m compatibility.runner --integration mongodb-node \
+  --output compatibility/.test-results/mongodb-node-001/result.json
 python -m compatibility.runner --integration mongoose \
   --output compatibility/.test-results/mongoose-001/result.json
 ```
@@ -147,8 +147,8 @@ To verify the nonpassing path:
 ```bash
 python -m compatibility.runner --integration pymongo --demonstration \
   --output compatibility/.test-results/pymongo-demo-001/result.json
-python -m compatibility.runner --integration nodejs --demonstration \
-  --output compatibility/.test-results/nodejs-demo-001/result.json
+python -m compatibility.runner --integration mongodb-node --demonstration \
+  --output compatibility/.test-results/mongodb-node-demo-001/result.json
 python -m compatibility.runner --integration mongoose --demonstration \
   --output compatibility/.test-results/mongoose-demo-001/result.json
 ```
@@ -508,8 +508,10 @@ to actual runs, never to rendering or refresh time.
 ## Extend and maintain
 
 When adding an integration, include its badge in the root README. Use
-`/../compatibility-data/site/badges/<integration>.svg` for the image and
-`/../compatibility-data/site/README.md#<integration>` for the details link.
+the integration ID for the badge image path and its display label for the
+details anchor. For example, `mongodb-node` uses `site/badges/nodejs.svg` and
+`site/README.md#mongodb-node` on the `compatibility-data` branch because
+results and watcher records retain the `nodejs` ID.
 
 Add a reviewed adapter directory, pinned image and package requirements, normal
 and deliberate-failure suites, and a registry entry naming every required

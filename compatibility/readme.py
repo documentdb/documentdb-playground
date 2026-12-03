@@ -18,7 +18,13 @@ from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree
 
-from compatibility.contracts import read_registry, timestamp, validate_schema, version_allowed
+from compatibility.contracts import (
+    integration_label,
+    read_registry,
+    timestamp,
+    validate_schema,
+    version_allowed,
+)
 from compatibility.results import (
     RunKey,
     append_result,
@@ -304,7 +310,9 @@ def ingest(
     available = {result_key(result) for result in results}
     for profile in profiles:
         if profile_key(profile) not in available:
-            errors.append(f"Missing validated result for {profile['integration']}")
+            errors.append(
+                f"Missing validated result for {integration_label(profile['integration'])}"
+            )
     attempt["profiles"] = profiles
     attempt["errors"] = [message[:1000] for message in errors]
     save_attempt(data, attempt, repository)
@@ -420,8 +428,11 @@ def markdown(view: dict[str, Any]) -> str:
     else:
         lines += ["**No completed compatibility workflow has been published.**", ""]
     for integration, rows in groupby(view["integrations"], key=lambda row: row["integration"]):
+        label = integration_label(integration)
+        if label != integration:
+            lines += [f'<a name="{html.escape(integration)}"></a>', ""]
         lines += [
-            f"## {markdown_cell(integration)}",
+            f"## {markdown_cell(label)}",
             "",
             "| Client / DocumentDB | Profile | Evidence | Verified cases | Last conclusive | "
             "Latest attempt | Attempted at | Details |",
@@ -536,7 +547,7 @@ def svg(view: dict[str, Any]) -> str:
                 "fill": "#f2f4f7" if index % 2 == 0 else "#ffffff",
             },
         )
-        text(24, top + 25, row["integration"], 18)
+        text(24, top + 25, row["integration_label"], 18)
         text(24, top + 49, row["profile"], 11, "#475467")
         text(255, top + 25, row["upstream_version"])
         text(350, top + 25, row["documentdb_release_tag"])
@@ -559,6 +570,7 @@ def svg(view: dict[str, Any]) -> str:
 
 def badge_svg(view: dict[str, Any], integration: str) -> str:
     rows = [row for row in view["integrations"] if row["integration"] == integration]
+    label = integration_label(integration)
     states = {row["state"] for row in rows}
     latest = view["latest_workflow"]
     unknown_selection = latest and latest["errors"] and not latest["profiles"]
@@ -571,7 +583,7 @@ def badge_svg(view: dict[str, Any], integration: str) -> str:
     state = next(
         value for value in ("Failing", "Not tested", "Stale", "Working") if value in states
     )
-    left_width = 20 + 7 * len(integration)
+    left_width = 20 + 7 * len(label)
     right_width = 20 + 7 * len(state)
     width = left_width + right_width
     root = ElementTree.Element(
@@ -585,7 +597,7 @@ def badge_svg(view: dict[str, Any], integration: str) -> str:
             "aria-labelledby": "title description",
         },
     )
-    ElementTree.SubElement(root, "title", {"id": "title"}).text = f"{integration}: {state}"
+    ElementTree.SubElement(root, "title", {"id": "title"}).text = f"{label}: {state}"
     details = [
         f"Client {row['upstream_version']}, DocumentDB {row['documentdb_release_tag']}, "
         f"profile {row['profile']}: {row['state']}. "
@@ -611,7 +623,7 @@ def badge_svg(view: dict[str, Any], integration: str) -> str:
         {"x": str(left_width), "width": str(right_width), "height": "24", "fill": COLORS[state]},
     )
     for x, value in (
-        (left_width / 2, integration),
+        (left_width / 2, label),
         (left_width + right_width / 2, state),
     ):
         ElementTree.SubElement(

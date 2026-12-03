@@ -31,8 +31,8 @@ def reporting_link(repository: str, row: dict[str, Any]) -> str:
     query = urlencode(
         {
             "template": "compatibility-report.yml",
-            "title": f"[Compatibility] {row['integration']} {row['upstream_version']}",
-            "integration": row["integration"],
+            "title": f"[Compatibility] {row['integration_label']} {row['upstream_version']}",
+            "integration": row["integration_label"],
             "documentdb_version": row["documentdb_release_tag"],
             "upstream_version": row["upstream_version"],
             "environment": row["profile"],

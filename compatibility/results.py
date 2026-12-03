@@ -20,6 +20,7 @@ from compatibility.contracts import (
     compatibility_state,
     documentdb_release_tag,
     expected_tests,
+    integration_label,
     suite_digest,
     timestamp,
     validate_result,
@@ -171,6 +172,7 @@ def dashboard_rows(
         rows.append(
             {
                 "integration": integration,
+                "integration_label": integration_label(integration),
                 "repository": spec["repository"],
                 "owner": spec["owner"],
                 "documentdb_version": database_version,

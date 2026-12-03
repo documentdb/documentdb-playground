@@ -96,6 +96,17 @@ def test_empty_dashboard_is_not_tested_and_has_no_execution_timestamp(tmp_path, 
     assert "pymongo: Not tested" in readme.badge_svg(view, "pymongo")
 
 
+def test_node_driver_badge_links_to_the_readme_label(tmp_path):
+    readme.render(tmp_path, tmp_path / "site", REPOSITORY)
+    source = (ROOT / "README.md").read_text()
+    assert "badges/nodejs.svg)](/../compatibility-data/site/README.md#mongodb-node)" in source
+    badge = (tmp_path / "site/badges/nodejs.svg").read_text()
+    assert "mongodb-node: Not tested" in badge
+    details = (tmp_path / "site/README.md").read_text()
+    assert "## mongodb-node\n" in details and '<a name="nodejs"></a>' in details
+    assert ">mongodb-node</text>" in (tmp_path / "site/status.svg").read_text()
+
+
 def test_real_profile_evidence_drives_svg_json_and_accessible_details(
     tmp_path, registry, published_record, attempt
 ):
