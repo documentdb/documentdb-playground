@@ -61,12 +61,13 @@ def source_run(attempt):
     }
 
 
-def incoming_report(path, record, *, include_result=True):
+def incoming_report(path, record, *, include_result=True, trigger=None):
     path.mkdir()
     profile = {**readme.profile_from_result(record), "demonstration": record["demonstration"]}
-    (path / "summary.json").write_text(
-        json.dumps({"schema_version": 1, "success": True, "integrations": [profile], "errors": []})
-    )
+    summary = {"schema_version": 1, "success": True, "integrations": [profile], "errors": []}
+    if trigger is not None:
+        summary["trigger"] = trigger
+    (path / "summary.json").write_text(json.dumps(summary))
     if include_result:
         append_result(path / "results", record)
     return path
@@ -95,6 +96,17 @@ def test_empty_dashboard_is_not_tested_and_has_no_execution_timestamp(tmp_path, 
     assert "pymongo: Not tested" in readme.badge_svg(view, "pymongo")
 
 
+def test_node_driver_badge_links_to_the_readme_label(tmp_path):
+    readme.render(tmp_path, tmp_path / "site", REPOSITORY)
+    source = (ROOT / "README.md").read_text()
+    assert "badges/nodejs.svg)](/../compatibility-data/site/README.md#mongodb-node)" in source
+    badge = (tmp_path / "site/badges/nodejs.svg").read_text()
+    assert "mongodb-node: Not tested" in badge
+    details = (tmp_path / "site/README.md").read_text()
+    assert "## mongodb-node\n" in details and '<a name="nodejs"></a>' in details
+    assert ">mongodb-node</text>" in (tmp_path / "site/status.svg").read_text()
+
+
 def test_real_profile_evidence_drives_svg_json_and_accessible_details(
     tmp_path, registry, published_record, attempt
 ):
@@ -110,17 +122,32 @@ def test_real_profile_evidence_drives_svg_json_and_accessible_details(
     assert row["passed"] == row["expected"] == len(published_record["expected_tests"])
     text = "".join(ElementTree.fromstring((data / "site/status.svg").read_text()).itertext())
     assert readme.utc(published_record["finished_at"]) in text
+    assert "v0.117-0" in text and "v1.2-0" in text
     assert "FORK PREVIEW" not in text
     assert "Scoped scenario evidence" not in text
     badge = ElementTree.fromstring((data / "site/badges/pymongo.svg").read_text())
-    assert badge.find("{http://www.w3.org/2000/svg}title").text == "pymongo: Working"
+    assert badge.find("{http://www.w3.org/2000/svg}title").text == "pymongo: Not tested"
     assert readme.utc(published_record["finished_at"]) in "".join(badge.itertext())
     details = (data / "site/README.md").read_text()
     assert published_record["run_url"] in details and "Working" in details
     assert "## pymongo\n" in details
+    assert " / v0.117-0 |" in details and " / v1.2-0 |" in details
     assert published_record["profile"] in details
     assert "Fork preview" not in details
     assert "Results apply only" not in details
+
+
+@pytest.mark.parametrize("trigger", ["scheduled", "documentdb_release"])
+def test_scheduled_and_release_reports_publish_like_manual_reports(
+    tmp_path, registry, published_record, attempt, trigger
+):
+    record = {**published_record, "trigger": trigger}
+    incoming = incoming_report(tmp_path / "incoming", record, trigger=trigger)
+    data = tmp_path / "data"
+    readme.ingest({"action": "publish", "attempt": attempt}, ROOT, incoming, data, REPOSITORY)
+    view = readme.snapshot(data, registry, REPOSITORY, datetime.now(timezone.utc))
+    assert view["latest_workflow"]["errors"] == []
+    assert selected_row(view, record)["state"] == "Working"
 
 
 def test_missing_latest_artifact_does_not_inherit_an_earlier_pass(
@@ -256,6 +283,8 @@ def test_republication_can_recover_missing_artifacts_without_rewriting_run_ident
 def test_refresh_ages_evidence_without_inventing_a_new_execution(
     tmp_path, registry, published_record, attempt
 ):
+    version = published_record["documentdb"]["version"]
+    registry["documentdb"] = {version: registry["documentdb"][version]}
     append_result(tmp_path / "results", published_record)
     readme.save_attempt(tmp_path, attempt, REPOSITORY)
     original = (tmp_path / f"results/{published_record['id']}.json").read_bytes()

@@ -146,7 +146,7 @@ def test_evidence_and_snapshot_are_published_together_without_rewriting_records(
         == "Working"
     )
     assert (
-        "pymongo: Working"
+        f"profile {record['profile']}: Working."
         in git(origin, "show", "compatibility-data:site/badges/pymongo.svg").stdout
     )
     revision = git(origin, "rev-parse", "compatibility-data").stdout
