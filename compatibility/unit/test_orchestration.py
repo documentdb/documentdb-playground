@@ -156,6 +156,7 @@ def test_matrix_cli_serializes_the_selected_runs(monkeypatch, capsys, registry, 
         "mongoose": "mongoose",
         "nodejs": "mongodb-node",
         "pymongo": "pymongo",
+        "spring_data_mongodb": "spring-data-mongodb",
     }
     assert json.loads(capsys.readouterr().out) == {
         "include": [
