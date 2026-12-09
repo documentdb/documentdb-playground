@@ -1,7 +1,7 @@
 {
   "integrations": [
     {
-      "conclusive_at": null,
+      "conclusive_at": "2026-12-09T19:24:55.076367+00:00",
       "demonstration": false,
       "detection_id": null,
       "documentdb_release_tag": "v0.117-0",
@@ -11,15 +11,15 @@
       "freshness_days": 7,
       "integration": "mongoose",
       "integration_label": "mongoose",
-      "last_attempt": null,
-      "last_success": null,
-      "latest_attempt_state": "Not tested",
+      "last_attempt": "2026-12-09T19:24:55.076367+00:00",
+      "last_success": "2026-12-09T19:24:55.076367+00:00",
+      "latest_attempt_state": "Working",
       "owner": "@documentdb/documentdb-maintainers",
-      "passed": 0,
-      "previous_state": "Not tested",
+      "passed": 17,
+      "previous_state": "Working",
       "profile": "node24-linux-x64-mongoose",
       "repository": "https://github.com/Automattic/mongoose",
-      "run_url": null,
+      "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
       "scenarios": [
         "test_authenticated_ping",
         "test_model_create",
@@ -39,12 +39,12 @@
         "test_schema_validation",
         "test_bson_round_trip"
       ],
-      "state": "Not tested",
-      "trigger": null,
+      "state": "Working",
+      "trigger": "scheduled",
       "upstream_version": "9.11.0"
     },
     {
-      "conclusive_at": null,
+      "conclusive_at": "2026-12-09T19:25:08.436557+00:00",
       "demonstration": false,
       "detection_id": null,
       "documentdb_release_tag": "v1.2-0",
@@ -54,15 +54,15 @@
       "freshness_days": 7,
       "integration": "mongoose",
       "integration_label": "mongoose",
-      "last_attempt": null,
-      "last_success": null,
-      "latest_attempt_state": "Not tested",
+      "last_attempt": "2026-12-09T19:25:08.436557+00:00",
+      "last_success": "2026-12-09T19:25:08.436557+00:00",
+      "latest_attempt_state": "Working",
       "owner": "@documentdb/documentdb-maintainers",
-      "passed": 0,
-      "previous_state": "Not tested",
+      "passed": 17,
+      "previous_state": "Working",
       "profile": "node24-linux-x64-mongoose",
       "repository": "https://github.com/Automattic/mongoose",
-      "run_url": null,
+      "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
       "scenarios": [
         "test_authenticated_ping",
         "test_model_create",
@@ -82,12 +82,12 @@
         "test_schema_validation",
         "test_bson_round_trip"
       ],
-      "state": "Not tested",
-      "trigger": null,
+      "state": "Working",
+      "trigger": "scheduled",
       "upstream_version": "9.11.0"
     },
     {
-      "conclusive_at": null,
+      "conclusive_at": "2026-12-09T19:24:53.854385+00:00",
       "demonstration": false,
       "detection_id": null,
       "documentdb_release_tag": "v0.117-0",
@@ -97,15 +97,15 @@
       "freshness_days": 7,
       "integration": "nodejs",
       "integration_label": "mongodb-node",
-      "last_attempt": null,
-      "last_success": null,
-      "latest_attempt_state": "Not tested",
+      "last_attempt": "2026-12-09T19:24:53.854385+00:00",
+      "last_success": "2026-12-09T19:24:53.854385+00:00",
+      "latest_attempt_state": "Working",
       "owner": "@documentdb/documentdb-maintainers",
-      "passed": 0,
-      "previous_state": "Not tested",
+      "passed": 17,
+      "previous_state": "Working",
       "profile": "node24-linux-x64-async",
       "repository": "https://github.com/mongodb/node-mongodb-native",
-      "run_url": null,
+      "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
       "scenarios": [
         "test_authenticated_ping",
         "test_insert_one",
@@ -125,12 +125,12 @@
         "test_duplicate_key_error",
         "test_bson_round_trip"
       ],
-      "state": "Not tested",
-      "trigger": null,
+      "state": "Working",
+      "trigger": "scheduled",
       "upstream_version": "7.7.0"
     },
     {
-      "conclusive_at": null,
+      "conclusive_at": "2026-12-09T19:24:51.315892+00:00",
       "demonstration": false,
       "detection_id": null,
       "documentdb_release_tag": "v1.2-0",
@@ -140,15 +140,15 @@
       "freshness_days": 7,
       "integration": "nodejs",
       "integration_label": "mongodb-node",
-      "last_attempt": null,
-      "last_success": null,
-      "latest_attempt_state": "Not tested",
+      "last_attempt": "2026-12-09T19:24:51.315892+00:00",
+      "last_success": "2026-12-09T19:24:51.315892+00:00",
+      "latest_attempt_state": "Working",
       "owner": "@documentdb/documentdb-maintainers",
-      "passed": 0,
-      "previous_state": "Not tested",
+      "passed": 17,
+      "previous_state": "Working",
       "profile": "node24-linux-x64-async",
       "repository": "https://github.com/mongodb/node-mongodb-native",
-      "run_url": null,
+      "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
       "scenarios": [
         "test_authenticated_ping",
         "test_insert_one",
@@ -168,12 +168,12 @@
         "test_duplicate_key_error",
         "test_bson_round_trip"
       ],
-      "state": "Not tested",
-      "trigger": null,
+      "state": "Working",
+      "trigger": "scheduled",
       "upstream_version": "7.7.0"
     },
     {
-      "conclusive_at": null,
+      "conclusive_at": "2026-12-09T19:24:54.495480+00:00",
       "demonstration": false,
       "detection_id": null,
       "documentdb_release_tag": "v0.117-0",
@@ -183,15 +183,15 @@
       "freshness_days": 7,
       "integration": "pymongo",
       "integration_label": "pymongo",
-      "last_attempt": null,
-      "last_success": null,
-      "latest_attempt_state": "Not tested",
+      "last_attempt": "2026-12-09T19:24:54.495480+00:00",
+      "last_success": "2026-12-09T19:24:54.495480+00:00",
+      "latest_attempt_state": "Working",
       "owner": "@documentdb/documentdb-maintainers",
-      "passed": 0,
-      "previous_state": "Not tested",
+      "passed": 17,
+      "previous_state": "Working",
       "profile": "python312-linux-x64-sync",
       "repository": "https://github.com/mongodb/mongo-python-driver",
-      "run_url": null,
+      "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
       "scenarios": [
         "test_authenticated_ping",
         "test_insert_one",
@@ -211,12 +211,12 @@
         "test_duplicate_key_error",
         "test_bson_round_trip"
       ],
-      "state": "Not tested",
-      "trigger": null,
+      "state": "Working",
+      "trigger": "scheduled",
       "upstream_version": "4.18.0"
     },
     {
-      "conclusive_at": null,
+      "conclusive_at": "2026-12-09T19:24:46.625885+00:00",
       "demonstration": false,
       "detection_id": null,
       "documentdb_release_tag": "v1.2-0",
@@ -226,15 +226,15 @@
       "freshness_days": 7,
       "integration": "pymongo",
       "integration_label": "pymongo",
-      "last_attempt": null,
-      "last_success": null,
-      "latest_attempt_state": "Not tested",
+      "last_attempt": "2026-12-09T19:24:46.625885+00:00",
+      "last_success": "2026-12-09T19:24:46.625885+00:00",
+      "latest_attempt_state": "Working",
       "owner": "@documentdb/documentdb-maintainers",
-      "passed": 0,
-      "previous_state": "Not tested",
+      "passed": 17,
+      "previous_state": "Working",
       "profile": "python312-linux-x64-sync",
       "repository": "https://github.com/mongodb/mongo-python-driver",
-      "run_url": null,
+      "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
       "scenarios": [
         "test_authenticated_ping",
         "test_insert_one",
@@ -254,12 +254,60 @@
         "test_duplicate_key_error",
         "test_bson_round_trip"
       ],
-      "state": "Not tested",
-      "trigger": null,
+      "state": "Working",
+      "trigger": "scheduled",
       "upstream_version": "4.18.0"
     }
   ],
-  "latest_workflow": null,
+  "latest_workflow": {
+    "conclusion": "success",
+    "errors": [],
+    "head_sha": "833384084f7a288d37ca182d5bbb7c8139fb1bdd",
+    "profiles": [
+      {
+        "documentdb_version": "0.117.0",
+        "integration": "mongoose",
+        "profile": "node24-linux-x64-mongoose",
+        "upstream_version": "9.11.0"
+      },
+      {
+        "documentdb_version": "1.2.0",
+        "integration": "mongoose",
+        "profile": "node24-linux-x64-mongoose",
+        "upstream_version": "9.11.0"
+      },
+      {
+        "documentdb_version": "0.117.0",
+        "integration": "nodejs",
+        "profile": "node24-linux-x64-async",
+        "upstream_version": "7.7.0"
+      },
+      {
+        "documentdb_version": "1.2.0",
+        "integration": "nodejs",
+        "profile": "node24-linux-x64-async",
+        "upstream_version": "7.7.0"
+      },
+      {
+        "documentdb_version": "0.117.0",
+        "integration": "pymongo",
+        "profile": "python312-linux-x64-sync",
+        "upstream_version": "4.18.0"
+      },
+      {
+        "documentdb_version": "1.2.0",
+        "integration": "pymongo",
+        "profile": "python312-linux-x64-sync",
+        "upstream_version": "4.18.0"
+      }
+    ],
+    "repository": "documentdb/documentdb-playground",
+    "run_attempt": 1,
+    "run_id": 48385403980,
+    "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
+    "schema_version": 1,
+    "started_at": "2026-12-09T19:23:56Z"
+  },
   "preview": false,
   "repository": "documentdb/documentdb-playground",
   "schema_version": 1

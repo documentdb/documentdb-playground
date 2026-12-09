@@ -1,0 +1,49 @@
+{
+  "conclusion": "success",
+  "errors": [],
+  "head_sha": "833384084f7a288d37ca182d5bbb7c8139fb1bdd",
+  "profiles": [
+    {
+      "documentdb_version": "0.117.0",
+      "integration": "mongoose",
+      "profile": "node24-linux-x64-mongoose",
+      "upstream_version": "9.11.0"
+    },
+    {
+      "documentdb_version": "1.2.0",
+      "integration": "mongoose",
+      "profile": "node24-linux-x64-mongoose",
+      "upstream_version": "9.11.0"
+    },
+    {
+      "documentdb_version": "0.117.0",
+      "integration": "nodejs",
+      "profile": "node24-linux-x64-async",
+      "upstream_version": "7.7.0"
+    },
+    {
+      "documentdb_version": "1.2.0",
+      "integration": "nodejs",
+      "profile": "node24-linux-x64-async",
+      "upstream_version": "7.7.0"
+    },
+    {
+      "documentdb_version": "0.117.0",
+      "integration": "pymongo",
+      "profile": "python312-linux-x64-sync",
+      "upstream_version": "4.18.0"
+    },
+    {
+      "documentdb_version": "1.2.0",
+      "integration": "pymongo",
+      "profile": "python312-linux-x64-sync",
+      "upstream_version": "4.18.0"
+    }
+  ],
+  "repository": "documentdb/documentdb-playground",
+  "run_attempt": 1,
+  "run_id": 48385403980,
+  "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48385403980/attempts/1",
+  "schema_version": 1,
+  "started_at": "2026-12-09T19:23:56Z"
+}
