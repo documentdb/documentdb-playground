@@ -24,10 +24,6 @@ pytestmark = [
 ]
 
 
-async def skus() -> list[str | None]:
-    return [item.sku for item in await Item.find_all(sort="+sku").to_list()]
-
-
 @scenario
 async def test_authenticated_ping(fixture: Fixture) -> None:
     """The initialized model's client authenticates and receives an administrative reply."""
@@ -149,7 +145,7 @@ async def test_delete_one(fixture: Fixture) -> None:
     result = await document.delete()
     assert result is not None
     assert result.deleted_count == 1
-    assert await skus() == ["two"]
+    assert [item.sku for item in await Item.find_all().to_list()] == ["two"]
 
 
 @scenario

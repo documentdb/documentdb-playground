@@ -9,7 +9,7 @@ final class TestDemonstration {
     private TestDemonstration() {}
 
     static Profile fixture() throws Exception {
-        return Profile.create();
+        return new Profile();
     }
 
     /** An intentionally incorrect count must produce a failed result and nonzero exit. */

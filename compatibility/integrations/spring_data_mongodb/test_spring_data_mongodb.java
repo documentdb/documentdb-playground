@@ -37,12 +37,7 @@ final class TestSpringDataMongodb {
     private TestSpringDataMongodb() {}
 
     static Profile fixture() throws Exception {
-        return Profile.create();
-    }
-
-    private static List<String> skus(Profile profile) {
-        return profile.template.find(new Query().with(Sort.by("sku")), Item.class).stream()
-            .map(item -> item.sku).toList();
+        return new Profile();
     }
 
     /** The template authenticates and receives an administrative reply. */
@@ -165,7 +160,8 @@ final class TestSpringDataMongodb {
         DeleteResult result = profile.template.remove(document);
         Profile.check(result.wasAcknowledged(), "delete must be acknowledged");
         Profile.equal(1L, result.getDeletedCount());
-        Profile.equal(List.of("two"), skus(profile));
+        Profile.equal(List.of("two"), profile.template.findAll(Item.class).stream()
+            .map(item -> item.sku).toList());
     }
 
     /** Removing by query returns its count and preserves nonmatching documents. */

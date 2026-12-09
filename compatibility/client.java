@@ -110,7 +110,7 @@ final class CompatibilityClient {
         }
         List<Installed> installed = new ArrayList<>();
         try (Stream<Path> jars = Files.list(JARS)) {
-            for (Path jar : jars.sorted().toList()) {
+            for (Path jar : jars.toList()) {
                 Document entry = locked.remove(sha256(jar));
                 if (entry == null) {
                     throw new IllegalStateException("Installed jar is not in the reviewed lock: " + jar);
@@ -215,9 +215,6 @@ final class CompatibilityClient {
             }
             if (cause instanceof MongoException) {
                 return "error";
-            }
-            if (cause.getCause() == cause) {
-                break;
             }
         }
         return "error";

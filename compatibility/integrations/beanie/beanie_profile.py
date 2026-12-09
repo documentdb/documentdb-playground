@@ -70,7 +70,6 @@ class CommandNames(monitoring.CommandListener):
 
 @dataclass
 class Fixture:
-    client: AsyncMongoClient[dict[str, Any]]
     database: AsyncDatabase[dict[str, Any]]
     commands: list[str]
 
@@ -107,7 +106,7 @@ async def execute(body: Scenario) -> None:
     )
     try:
         await init_beanie(database=database, document_models=[Item], skip_indexes=True)
-        await body(Fixture(client, database, commands.names))
+        await body(Fixture(database, commands.names))
     finally:
         try:
             await client.drop_database(database.name)

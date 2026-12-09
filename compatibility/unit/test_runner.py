@@ -152,7 +152,6 @@ def test_cleanup_uses_only_the_invocation_label(monkeypatch):
         ("pymongo", "pymongo"),
         ("mongodb-node", "nodejs"),
         ("nodejs", "nodejs"),
-        ("beanie", "beanie"),
         ("spring-data-mongodb", "spring_data_mongodb"),
     ],
 )

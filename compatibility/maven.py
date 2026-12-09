@@ -99,12 +99,16 @@ def published_sha1(entry: dict[str, Any]) -> str:
     return digest
 
 
+def validate_lock(lock: dict[str, Any]) -> None:
+    if next(Draft202012Validator(LOCK_SCHEMA).iter_errors(lock), None) is not None:
+        raise ValueError("Invalid Maven dependency lock")
+
+
 def read_lock(path: Path) -> dict[str, Any]:
     if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_LOCK_BYTES:
         raise ValueError("Maven lock must be a bounded regular file")
     lock: dict[str, Any] = json.loads(path.read_text())
-    if next(Draft202012Validator(LOCK_SCHEMA).iter_errors(lock), None) is not None:
-        raise ValueError("Invalid Maven dependency lock")
+    validate_lock(lock)
     names = [f"{entry['group']}:{entry['artifact']}" for entry in lock["artifacts"]]
     if len(set(names)) != len(names):
         raise ValueError("Maven lock names an artifact more than once")
@@ -170,8 +174,7 @@ def lock_from_dependency_list(text: str) -> dict[str, Any]:
         "lockfile_version": 1,
         "artifacts": sorted(artifacts, key=lambda entry: (entry["group"], entry["artifact"])),
     }
-    if next(Draft202012Validator(LOCK_SCHEMA).iter_errors(lock), None) is not None:
-        raise ValueError("Dependency list did not produce a valid Maven lock")
+    validate_lock(lock)
     return lock
 
 

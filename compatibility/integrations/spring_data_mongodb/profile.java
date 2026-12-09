@@ -97,7 +97,7 @@ final class Profile implements AutoCloseable {
     final ItemRepository repository;
     final List<String> commands = Collections.synchronizedList(new ArrayList<>());
 
-    private Profile() throws Exception {
+    Profile() throws Exception {
         SSLContext tls = selfSignedContext();
         CommandListener listener = new CommandListener() {
             @Override
@@ -121,10 +121,6 @@ final class Profile implements AutoCloseable {
             .build());
         template = new MongoTemplate(client, "compat_" + UUID.randomUUID().toString().replace("-", ""));
         repository = new MongoRepositoryFactory(template).getRepository(ItemRepository.class);
-    }
-
-    static Profile create() throws Exception {
-        return new Profile();
     }
 
     /** Apply the entity's annotated indexes, which ordinary scenarios leave uncreated. */
