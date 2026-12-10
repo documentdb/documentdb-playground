@@ -16,11 +16,14 @@ pytestmark = pytest.mark.unit
 def scenario_names(path):
     if path.suffix == ".cjs":
         return re.findall(r"^async function (test_[a-z0-9_]+)\(", path.read_text(), re.M)
+    if path.suffix == ".java":
+        return re.findall(r"^    static void (test_[a-z0-9_]+)\(", path.read_text(), re.M)
     tree = ast.parse(path.read_text())
     return [
         node.name
         for node in tree.body
-        if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node.name.startswith("test_")
     ]
 
 

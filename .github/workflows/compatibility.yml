@@ -12,6 +12,8 @@ on:
           - pymongo
           - mongodb-node
           - mongoose
+          - beanie
+          - spring-data-mongodb
         default: all
         required: true
       version:
