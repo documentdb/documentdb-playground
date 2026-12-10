@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "id": "7983deb7cc324a7993d48b8f5c7c303c",
+  "integration": "beanie",
+  "repository": "https://github.com/BeanieODM/beanie",
+  "owner": "@documentdb/documentdb-maintainers",
+  "profile": "python312-linux-x64-beanie",
+  "suite_digest": "291076770a72c38de72e616ca5f03cdc9c473fda0b2787c8616eca7ba0cbf451",
+  "documentdb": {
+    "version": "1.2.0",
+    "image": "ghcr.io/documentdb/documentdb/documentdb-local@sha256:1d40546ccf53a0229f98a0848b7c3d6d74dc35a9fa535a1d1c8f70e3bed10d23",
+    "actual_extension_version": "1.2-0",
+    "actual_postgres_version": "17.12 (Debian 17.12-1.pgdg13+1)"
+  },
+  "upstream": {
+    "version": "2.2.0",
+    "actual_version": "2.2.0",
+    "artifact_sha256": "4074f893ef00c52b8538b814c9dfd55130eea4ed0579abfae72853657c9029e4",
+    "client_image": "sha256:966934feee9b62dfded5264a71b590c15767cc4304020758ca2667440f87217b",
+    "runtime": {
+      "name": "python",
+      "version": "3.12.14"
+    },
+    "dependencies": [
+      {
+        "name": "pymongo",
+        "version": "4.18.0",
+        "sha256": "21a0b97c0fcb9ce63895e37642e64dbb119b27053f7b5292ca9dfb597c1bca5f"
+      },
+      {
+        "name": "beanie",
+        "version": "2.2.0",
+        "sha256": "4074f893ef00c52b8538b814c9dfd55130eea4ed0579abfae72853657c9029e4"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0",
+        "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1",
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+      },
+      {
+        "name": "dnspython",
+        "version": "2.9.2",
+        "sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1",
+        "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+      },
+      {
+        "name": "lazy-model",
+        "version": "0.4.0",
+        "sha256": "95ea59551c1ac557a2c299f75803c56cc973923ef78c67ea4839a238142f7927"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0",
+        "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5",
+        "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0",
+        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5",
+        "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+      }
+    ]
+  },
+  "expected_tests": [
+    "test_authenticated_ping",
+    "test_model_create",
+    "test_insert_many",
+    "test_find_by_id",
+    "test_find_filter_projection_sort_limit",
+    "test_cursor_batches",
+    "test_count_documents",
+    "test_document_save",
+    "test_update_one",
+    "test_find_one_and_update",
+    "test_delete_one",
+    "test_delete_many",
+    "test_aggregate",
+    "test_schema_indexes",
+    "test_duplicate_key_error",
+    "test_schema_validation",
+    "test_bson_round_trip"
+  ],
+  "tests": [
+    {
+      "id": "test_authenticated_ping",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_model_create",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_insert_many",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_find_by_id",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_find_filter_projection_sort_limit",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_cursor_batches",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_count_documents",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_document_save",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_update_one",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_find_one_and_update",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_delete_one",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_delete_many",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_aggregate",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_schema_indexes",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_duplicate_key_error",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_schema_validation",
+      "outcome": "passed",
+      "message": ""
+    },
+    {
+      "id": "test_bson_round_trip",
+      "outcome": "passed",
+      "message": ""
+    }
+  ],
+  "started_at": "2026-12-10T21:19:05.894568+00:00",
+  "finished_at": "2026-12-10T21:19:39.887181+00:00",
+  "trigger": "scheduled",
+  "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/48649859630/attempts/1",
+  "demonstration": false,
+  "execution_error": null
+}
