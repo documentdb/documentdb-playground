@@ -26,7 +26,7 @@ MAX_JAR_BYTES = 16 * 1024 * 1024
 MAX_LOCK_BYTES = 64 * 1024
 # Central rate-limits bursts from shared CI runners; retry only transient responses.
 RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
-ATTEMPTS = 4
+ATTEMPTS = 6
 MAX_RETRY_SECONDS = 30
 GROUP = r"[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)*"
 ARTIFACT = r"[a-z0-9][a-z0-9_.-]*"
@@ -87,7 +87,7 @@ def central_bytes(url: str, limit: int) -> bytes:
 def retry_delay(retry_after: str | None, attempt: int) -> float:
     if retry_after is not None and retry_after.isdigit():
         return float(min(int(retry_after), MAX_RETRY_SECONDS))
-    return float(min(2 ** (attempt + 1), MAX_RETRY_SECONDS)) + random.uniform(0, 1)
+    return min(float(2 ** (attempt + 1)) + random.uniform(0, 1), MAX_RETRY_SECONDS)
 
 
 def published_sha1(entry: dict[str, Any]) -> str:

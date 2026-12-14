@@ -119,7 +119,16 @@ def test_downloads_stay_on_central_without_redirects(monkeypatch):
             maven.central_bytes(url, 10)
 
 
-def test_transient_central_responses_are_retried_within_a_bound(monkeypatch):
+@pytest.mark.parametrize(
+    "responses",
+    [
+        pytest.param([429, 503, None], id="mixed-transient-errors"),
+        pytest.param([429] * 5 + [None], id="rate-limit-clears-on-last-attempt"),
+        pytest.param([429] * 6, id="persistent-rate-limit"),
+        pytest.param([404], id="not-found-fails-immediately"),
+    ],
+)
+def test_transient_central_responses_are_retried_within_a_bound(monkeypatch, responses):
     url = maven.CENTRAL + "/org/example/a/1.0/a-1.0.jar"
     statuses = []
 
@@ -133,16 +142,19 @@ def test_transient_central_responses_are_retried_within_a_bound(monkeypatch):
                 raise urllib.error.HTTPError(address, self.status, "", Message(), None)
             return Response(address, b"jar")
 
-    sequence = iter([429, 503, None])
-    monkeypatch.setattr(maven.time, "sleep", lambda seconds: None)
+    sequence = iter(responses)
+    delays = []
+    monkeypatch.setattr(maven.time, "sleep", delays.append)
     monkeypatch.setattr(maven.urllib.request, "build_opener", lambda *args: Opener(next(sequence)))
-    assert maven.central_bytes(url, 10) == b"jar"
-    assert statuses == [429, 503, None]
-    statuses.clear()
-    monkeypatch.setattr(maven.urllib.request, "build_opener", lambda *args: Opener(404))
-    with pytest.raises(urllib.error.HTTPError):
-        maven.central_bytes(url, 10)
-    assert statuses == [404]
+    if responses[-1] is None:
+        assert maven.central_bytes(url, 10) == b"jar"
+    else:
+        with pytest.raises(urllib.error.HTTPError) as error:
+            maven.central_bytes(url, 10)
+        assert error.value.code == responses[-1]
+    assert statuses == responses
+    assert len(delays) == len(responses) - 1
+    assert all(0 < delay <= 30 for delay in delays)
 
 
 def test_dependency_list_rejects_unreviewed_entries(monkeypatch):
