@@ -384,6 +384,27 @@ accepts only scheduled or manual execution on that branch. It runs daily at
 serialized. Disable the enablement variable to stop future work, and explicitly
 cancel an in-flight run when immediate suspension is needed.
 
+### Enable and verify the watcher
+
+The first scan can backfill releases published before enablement. Each invocation
+can dispatch up to three client and DocumentDB version pairs. Testing one client
+version against two DocumentDB releases uses two of those slots.
+
+1. With repository **Write** access or higher, open
+   [Settings > Secrets and variables > Actions > Variables](https://github.com/documentdb/documentdb-playground/settings/variables/actions).
+   Create or update the repository variable `COMPATIBILITY_WATCHER_ENABLED` to
+   `true` (lowercase). Use a variable, not a secret.
+2. Open [Upstream compatibility watcher](https://github.com/documentdb/documentdb-playground/actions/workflows/compatibility-watcher.yml)
+   and select **Run workflow** on the default branch.
+3. Check `last_scan` in `ledger.json` on `compatibility-watcher-state`. If the
+   scan found eligible work, follow the recorded run links to **Ecosystem
+   compatibility** and check the [dashboard](https://github.com/documentdb/documentdb-playground/blob/compatibility-data/site/README.md)
+   after publication. A scan with no new work need not start any runs.
+4. On the next scan, confirm that the watcher marks finished runs `completed`
+   rather than dispatching the same detections again.
+
+### Release selection
+
 Release discovery uses each enabled registry entry with a `watch_version_pattern`.
 That optional field opts a profile into discovery and defines its automatic version
 range independently of the manual `version_pattern`. The checked-in policies admit
@@ -442,6 +463,13 @@ failures and incomplete attempts, can therefore update the existing badges
 without changing the default package versions. Discovering a release or
 resolving its dependencies cannot make a badge green.
 
+The watcher does not retest a completed detection just because its evidence
+ages. Daily compatibility runs test only the registry defaults, and the hourly
+[README dashboard](#readme-dashboard) refresh does not run tests. Once a
+non-default version exceeds its profile's `freshness_days` in
+[registry.yaml](registry.yaml), its **Stale** row can keep the integration badge
+from showing **Working** even when the defaults pass.
+
 ### State, retries, and recovery
 
 The orphan `compatibility-watcher-state` branch contains a single `ledger.json`,
@@ -468,15 +496,23 @@ Incomplete lookups and duplicate nonces require attention.
 | `blocked` | Automatic processing stopped and requires maintainer investigation |
 | `superseded` | The reviewed execution inputs, policy, or upstream artifacts changed |
 
-For a known workflow receipt, use **Re-run all jobs** to repeat the full selected
-profile. If dispatch was rejected or its outcome is unknown, first inspect the
-recorded watcher run and search the compatibility workflow for the exact nonce.
-If no run was accepted, manually dispatch **Ecosystem compatibility** on the
-default branch with the recorded integration/version/database, `detection_id`,
-and last attempt's `dispatch_id`. Do not create a new nonce. The consumer
-validates these inputs against the ledger, and the next
-watcher invocation can associate the manual run. After execution inputs change,
-use a new discovery rather than overriding the identity checks. An ordinary
+Keep the watcher enabled during recovery. The compatibility workflow checks the
+enablement variable when it validates watcher IDs.
+
+- **`pending`:** Let the next watcher invocation dispatch or retry the entry.
+  Manual dispatch with watcher IDs is rejected while the entry is `pending`.
+- **Known run:** Use **Re-run all jobs** on that run to repeat the full profile.
+- **`blocked` or unresolved `dispatching`:** Inspect the recorded watcher run
+  and search **Ecosystem compatibility** for the exact dispatch nonce. Only if
+  you confirm no run was accepted, start **Ecosystem compatibility** on the
+  default branch with `trigger` set to `manual`. Select the recorded integration
+  (`mongodb-node` for `nodejs`) and enter the recorded client and DocumentDB
+  versions. Use the ledger entry key as `detection_id` and
+  the last attempt's `id` as `dispatch_id`. Do not create a new nonce. The
+  next watcher invocation can associate the manual run with the entry.
+
+After execution inputs change, use a new discovery rather than overriding
+the identity checks. An ordinary
 manual run with both IDs blank remains available independently of the watcher.
 
 Inspect compatibility artifacts and use the reporting guidance above for
