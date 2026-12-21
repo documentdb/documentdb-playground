@@ -147,7 +147,7 @@ def test_changed_releases_are_added_or_re_pinned_entries(tmp_path, registry, sel
         )
 
 
-@pytest.mark.parametrize(("release", "tag"), [("0.117.0", "v0.117-0"), ("1.2.0", "v1.2-0")])
+@pytest.mark.parametrize(("release", "tag"), [("0.117.0", "v0.117-0"), ("1.2.0", "v1.2-0"), ("1.3.0", "v1.3-0")])
 def test_matrix_cli_serializes_the_selected_runs(monkeypatch, capsys, registry, release, tag):
     runs = workflow.select_runs(registry, "all", None, release)
     assert run_cli(monkeypatch, "matrix", "--documentdb-version", release) == 0

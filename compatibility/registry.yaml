@@ -8,6 +8,10 @@ documentdb:
     image: ghcr.io/documentdb/documentdb/documentdb-local@sha256:1d40546ccf53a0229f98a0848b7c3d6d74dc35a9fa535a1d1c8f70e3bed10d23
     postgres_major: 17
     extension_version: "1.2-0"
+  "1.3.0":
+    image: ghcr.io/documentdb/documentdb/documentdb-local@sha256:526c8db3d45be8e1233ccd93043145ea26412a686d7c25f90ef009084797dd81
+    postgres_major: 17
+    extension_version: "1.3-0"
 integrations:
   pymongo:
     repository: https://github.com/mongodb/mongo-python-driver
