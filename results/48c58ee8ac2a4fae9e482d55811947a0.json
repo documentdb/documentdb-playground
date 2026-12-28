@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "48c58ee8ac2a4fae9e482d55811947a0",
+  "integration": "spring_data_mongodb",
+  "repository": "https://github.com/spring-projects/spring-data-mongodb",
+  "owner": "@documentdb/documentdb-maintainers",
+  "profile": "java21-linux-x64-spring-data",
+  "suite_digest": "813dfa8e6eca274d2af75e03212b2694c5ea54f4e7f6aa89e7598b60f6ce7651",
+  "documentdb": {
+    "version": "1.2.0",
+    "image": "ghcr.io/documentdb/documentdb/documentdb-local@sha256:1d40546ccf53a0229f98a0848b7c3d6d74dc35a9fa535a1d1c8f70e3bed10d23",
+    "actual_extension_version": null,
+    "actual_postgres_version": null
+  },
+  "upstream": {
+    "version": "5.2.0",
+    "actual_version": null,
+    "artifact_sha256": null,
+    "client_image": null,
+    "runtime": {
+      "name": "java",
+      "version": null
+    },
+    "dependencies": []
+  },
+  "expected_tests": [
+    "test_authenticated_ping",
+    "test_model_create",
+    "test_insert_many",
+    "test_find_by_id",
+    "test_find_filter_projection_sort_limit",
+    "test_cursor_batches",
+    "test_count_documents",
+    "test_document_save",
+    "test_update_one",
+    "test_find_one_and_update",
+    "test_delete_one",
+    "test_delete_many",
+    "test_aggregate",
+    "test_schema_indexes",
+    "test_duplicate_key_error",
+    "test_schema_validation",
+    "test_bson_round_trip"
+  ],
+  "tests": [],
+  "started_at": "2026-12-28T14:48:21.384015+00:00",
+  "finished_at": "2026-12-28T14:49:23.749074+00:00",
+  "trigger": "scheduled",
+  "run_url": "https://github.com/documentdb/documentdb-playground/actions/runs/52318773235/attempts/1",
+  "demonstration": false,
+  "execution_error": "HTTPError: HTTP Error 429: Too Many Requests"
+}
